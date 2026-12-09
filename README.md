@@ -45,6 +45,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | LayerNorm Backward | Implement LayerNorm backward in Triton with row-wise statistics and atomic gradients for scale and bias. | https://www.tensortonic.com/problems/triton-layernorm-backward |
 | Merge the Most Frequent Pair |  | https://www.tensortonic.com/projects/tiny-gpt/gpt-bpe-merge-step |
 | Causal Self-Attention with a Mask |  | https://www.tensortonic.com/projects/tiny-gpt/gpt-causal-attention |
+| Multi-Head Causal Attention: Split and Merge |  | https://www.tensortonic.com/projects/tiny-gpt/gpt-multi-head-attention |
 | Next-Token Cross-Entropy over a Batch |  | https://www.tensortonic.com/projects/tiny-gpt/gpt-next-token-loss |
 | Complete Vanilla RNN | Assemble a vanilla RNN that processes sequences into recurrent hidden states and per-time-step output logits. | https://www.tensortonic.com/research/rnn/rnn-full-network |
 | Scaled Dot-Product Attention | Implement scaled dot-product attention in PyTorch using query-key scores, softmax weights, and value aggregation. | https://www.tensortonic.com/research/transformer/transformers-attention |
