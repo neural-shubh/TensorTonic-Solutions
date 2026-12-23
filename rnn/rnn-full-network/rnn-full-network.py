@@ -1,26 +1,21 @@
 import torch
 
-def vanilla_rnn(X, h_0, W_xh, W_hh, W_hy, b_h, b_y):
+def vanilla_rnn(x, h_0, w_xh, w_hh, w_hy, b_h, b_y):
+  hidden = h_0
 
-    hidden = h_0
-    outputs = []
+  seq_len = x.shape[1]
+  outputs = []
 
-    for t in range(X.shape[1]):
+  for i in range(seq_len):
+    x_t = x[:, i, :]
+    hidden_new = torch.tanh(x_t @ w_xh.T + hidden @ w_hh.T + b_h)
+    output = hidden_new @ w_hy.T + b_y
+    outputs.append(output)
+    hidden = hidden_new
 
-        x_t = X[:, t, :]
+  outputs = torch.stack(outputs, dim=1)
 
-        hidden = torch.tanh(
-            x_t @ W_xh.T +
-            hidden @ W_hh.T +
-            b_h
-        )
-
-        output = hidden @ W_hy.T + b_y
-        outputs.append(output)
-
-    outputs = torch.stack(outputs, dim=1)
-
-    return {
-        "outputs": outputs,
-        "final_hidden_state": hidden
-    }
+  return {
+      "outputs": outputs,
+      "final_hidden_state": hidden
+  }
